@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-coral: #FF6B8A;
+  --color-pastel-blue: #A8D8EA;
+  --color-soft-yellow: #FFE4A0;
+  --color-mint: #B5EAD7;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-slate-900 bg-slate-50 transition-colors duration-300;
+  }
+  
+  .dark body {
+    @apply text-slate-100 bg-slate-950;
+  }
+}
+
+@layer components {
+  .card-pastel {
+    @apply rounded-2xl border border-white/20 bg-white/80 backdrop-blur-sm shadow-sm transition-all duration-300 hover:shadow-md;
+  }
+  
+  .dark .card-pastel {
+    @apply border-slate-800 bg-slate-900/80;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold transition-all duration-200 active:scale-95 flex items-center gap-2;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-200 rounded-full;
+}
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-800;
+}
